@@ -1,0 +1,30 @@
+ID;Функция;Тест-кейс;Түрі;Басымдық;Автоматтандырылған;Тест (pytest)
+TC-01;F01;Сервис 200 және status=ok қайтарады;smoke;P1;иә;test_health_ok
+TC-02;F02;admin/admin123 арқылы кіру, Bearer токен;smoke;P1;иә;test_admin_can_login
+TC-03;F03;Қате құпиясөз / белгісіз логин / бос өрістер — 401;regression;P1;иә;test_login_wrong_credentials_401
+TC-04;F04;Токенсіз сұраныс — 401;regression;P1;иә;test_request_without_token_401
+TC-05;F05;Жарамсыз токен — 401;regression;P1;иә;test_invalid_token_401
+TC-06;F06;Тізім 200 және items массиві;smoke;P1;иә;test_list_students_ok
+TC-07;F06;Бастапқы тізімде 2 студент;regression;P3;иә;test_initial_students_list
+TC-08;F07;course=3 сүзгісі тек 3-курсты қайтарады;regression;P2;иә;test_filter_by_course
+TC-09;F09;ID=1 студентті алу;smoke;P1;иә;test_get_existing_student
+TC-10;F08;limit=0 және limit=101 — 400;regression;P3;иә;test_limit_out_of_range_400
+TC-11;F10;ID=99999 — 404;regression;P2;иә;test_get_missing_student_404
+TC-12;F11;Жаңа студент — 201, Location, деректер сақталды;regression;P1;иә;test_create_student_201
+TC-13;F12;7 қате деректер жағдайы — 422;regression;P2;иә;test_create_invalid_student_422
+TC-14;F13;Тіркелген email — 409;regression;P2;иә;test_duplicate_email_409
+TC-15;F14;PUT барлық өрісті ауыстырады;regression;P2;иә;test_put_replaces_student
+TC-16;F15;Жоқ студентті PUT — 404;regression;P3;иә;test_put_missing_student_404
+TC-17;F16;PATCH тек gpa-ны өзгертеді, қалғаны сақталады;regression;P1;иә;test_patch_updates_only_given_field
+TC-18;F17;PATCH gpa=7 — 422;regression;P2;иә;test_patch_invalid_gpa_422
+TC-19;F18;admin жояды — 204, кейін 404;regression;P1;иә;test_admin_deletes_student_204
+TC-20;F19;teacher жоя алмайды — 403;regression;P1;иә;test_teacher_cannot_delete_403
+TC-21;F20;Жоқ студентті жою — 404;regression;P3;иә;test_delete_missing_student_404
+TC-22;F09;ID=1 студентті алу (қайталау);regression;P3;иә;test_get_student_by_id_again
+TC-23;F02;Кіру токен қайтарады (қайталау);regression;P3;иә;test_login_returns_bearer_token
+TC-24;F21;group=аж-31 сүзгісі (жаңа функция);new;P2;иә;test_filter_by_group
+TC-25;F22;Email кіші әріппен сақталады (жаңа функция);new;P2;иә;test_email_saved_in_lowercase
+TC-26;F01;Swagger UI-да барлық endpoint көрінеді;regression;P3;жоқ;
+TC-27;F03;Қате хабарламалары пайдаланушыға түсінікті;regression;P3;жоқ;
+TC-28;F16;Бір студентті екі пайдаланушы бір мезгілде өзгертеді;regression;P2;жоқ;
+TC-29;F06;Тізім 100 жазбамен 1 секундтан тез жүктеледі;regression;P3;жоқ;

@@ -1,0 +1,77 @@
+name: CI pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  APP_VERSION: v1          # тестіленетін нұсқа: v1 немесе v2
+  MIN_COVERAGE: 80         # Quality Gate: ең аз code coverage, %
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    name: 1. Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Қосымша импортталады ма
+        run: python -c "import importlib; m = importlib.import_module('app_${APP_VERSION}.main'); print('OK', m.app.version)"
+
+  static-analysis:
+    name: 2. Static Analysis
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check app_v1 app_v2 tests
+
+  test:
+    name: 3. Test + Coverage + Quality Gate
+    needs: static-analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Тесттер (unit + smoke + regression)
+        run: >
+          pytest --cov=app_${APP_VERSION} --cov-report=term --cov-report=html:results/coverage
+          --cov-fail-under=${MIN_COVERAGE}
+          --junitxml=results/junit.xml --html=results/report.html --self-contained-html
+      - name: Test Artifact сақтау
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: results/
+
+  deploy:
+    name: 4. Deploy
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Релиз пакетін жасау
+        run: |
+          mkdir -p release
+          cp -r app_${APP_VERSION} requirements.txt release/
+          echo "Барлық тексеруден өтті: ${GITHUB_SHA}" > release/BUILD_INFO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ env.APP_VERSION }}
+          path: release/

@@ -1,0 +1,28 @@
+{
+  "users": {
+    "admin":   {"username": "admin",   "password": "admin123"},
+    "teacher": {"username": "teacher", "password": "teach123"}
+  },
+  "valid_student": {
+    "full_name": "Оспанова Айдана",
+    "email": "aidana@enu.kz",
+    "group": "АЖ-43",
+    "course": 4,
+    "gpa": 3.5
+  },
+  "wrong_logins": [
+    {"username": "admin",   "password": "wrong"},
+    {"username": "unknown", "password": "admin123"},
+    {"username": "",        "password": ""}
+  ],
+  "invalid_students": [
+    {"case": "аты 1 таңба",        "field": "full_name", "value": "A"},
+    {"case": "email форматы қате", "field": "email",     "value": "not-an-email"},
+    {"case": "курс 0",             "field": "course",    "value": 0},
+    {"case": "курс 5",             "field": "course",    "value": 5},
+    {"case": "GPA 4.5",            "field": "gpa",       "value": 4.5},
+    {"case": "GPA теріс",          "field": "gpa",       "value": -1},
+    {"case": "топ бос",            "field": "group",     "value": ""}
+  ],
+  "invalid_limits": [0, 101]
+}

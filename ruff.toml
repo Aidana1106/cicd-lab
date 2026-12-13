@@ -1,0 +1,4 @@
+# Static Analysis: синтаксис қателері және pyflakes (қолданылмайтын import, анықталмаған атау)
+line-length = 120
+[lint]
+select = ["E9", "F"]

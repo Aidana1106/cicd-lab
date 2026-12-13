@@ -1,0 +1,23 @@
+ID;Функция;Endpoint;Нұсқа
+F01;Сервис күйін тексеру;GET /api/health;1.0
+F02;Дұрыс деректермен кіру (токен алу);POST /api/auth/login;1.0
+F03;Қате логин/құпиясөзді қабылдамау (401);POST /api/auth/login;1.0
+F04;Токенсіз сұранысты қабылдамау (401);GET /api/students;1.0
+F05;Жарамсыз токенді қабылдамау (401);GET /api/students;1.0
+F06;Студенттер тізімін алу;GET /api/students;1.0
+F07;Курс бойынша сүзу;GET /api/students?course=;1.0
+F08;limit параметрін тексеру (400);GET /api/students?limit=;1.0
+F09;Студентті ID бойынша алу;GET /api/students/{id};1.0
+F10;Жоқ студент — 404;GET /api/students/{id};1.0
+F11;Жаңа студент тіркеу (201 + Location);POST /api/students;1.0
+F12;Қате деректерді қабылдамау (422);POST /api/students;1.0
+F13;Қайталанған email — 409;POST /api/students;1.0
+F14;Студентті толық ауыстыру;PUT /api/students/{id};1.0
+F15;Жоқ студентті PUT — 404;PUT /api/students/{id};1.0
+F16;Студентті ішінара жаңарту;PATCH /api/students/{id};1.0
+F17;PATCH-та қате деректер — 422;PATCH /api/students/{id};1.0
+F18;Әкімшінің студентті жоюы (204);DELETE /api/students/{id};1.0
+F19;Admin емес пайдаланушыға жоюға тыйым (403);DELETE /api/students/{id};1.0
+F20;Жоқ студентті жою — 404;DELETE /api/students/{id};1.0
+F21;Топ бойынша сүзу (жаңа);GET /api/students?group=;2.0
+F22;Email-ді кіші әріпке келтіру (жаңа);POST /api/students;2.0
