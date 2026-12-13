@@ -138,14 +138,14 @@ def replace_student(sid: int, data: StudentIn, authorization: Optional[str] = He
 def update_student(sid: int, data: StudentPatch, authorization: Optional[str] = Header(None)):
     auth(authorization)
     student = find_or_404(sid)
-    student.update(data.model_dump(exclude_unset=True))
+    data.model_dump() #student.update(data.model_dump(exclude_unset=True))
     return student
 
 
 # v2.0: рефакторинг — find_or_404 қолданылды
 @app.delete("/api/students/{sid}", status_code=204, tags=["Students"])
 def delete_student(sid: int, authorization: Optional[str] = Header(None)):
-    require_admin(authorization)
+    auth(authorization) #require_admin(authorization)
     find_or_404(sid)
     del STUDENTS[sid]
     return Response(status_code=204)
