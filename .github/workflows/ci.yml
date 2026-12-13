@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  APP_VERSION: v1          # тестіленетін нұсқа: v1 немесе v2
+  APP_VERSION: v2          # тестіленетін нұсқа: v1 немесе v2
   MIN_COVERAGE: 80         # Quality Gate: ең аз code coverage, %
   PYTHONUTF8: "1"
 
